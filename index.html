@@ -21,8 +21,6 @@ body {
     line-height: 1.6;
 }
 
-/* MENU */
-
 header {
     background: #111321;
     padding: 20px;
@@ -56,8 +54,6 @@ nav a {
 nav a:hover {
     color: #a78bfa;
 }
-
-/* ACCUEIL */
 
 main {
     max-width: 1050px;
@@ -95,8 +91,6 @@ main {
     font-weight: bold;
 }
 
-/* SECTIONS */
-
 section {
     margin-bottom: 70px;
     scroll-margin-top: 100px;
@@ -113,8 +107,6 @@ h2 {
     font-size: 13px;
     letter-spacing: 3px;
 }
-
-/* CARTES */
 
 .carte {
     background: #171a2b;
@@ -133,8 +125,6 @@ h2 {
     color: #a4a8bd;
 }
 
-/* COMPETENCES */
-
 .competences {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -145,15 +135,11 @@ h2 {
     text-align: center;
 }
 
-/* PROJETS */
-
 .projets {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
-
-/* LABS */
 
 .lab {
     display: flex;
@@ -168,7 +154,31 @@ h2 {
     font-weight: bold;
 }
 
-/* FOOTER */
+/* BOUTONS DE TELECHARGEMENT */
+
+.lien-telechargement {
+    display: inline-block;
+    margin: 8px 0 15px;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    color: #090a12;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.lien-telechargement:hover {
+    opacity: 0.85;
+}
+
+.pdf {
+    display: block;
+    width: 100%;
+    height: 400px;
+    margin-top: 15px;
+    border: 1px solid #292b40;
+    border-radius: 8px;
+}
 
 footer {
     background: #111321;
@@ -177,8 +187,6 @@ footer {
     color: #a4a8bd;
     border-top: 1px solid #292b40;
 }
-
-/* TELEPHONE */
 
 @media (max-width: 700px) {
     nav {
@@ -259,13 +267,19 @@ footer {
         <p>
             Bonjour et bienvenue sur mon portfolio !
 
-Je m'appelle Hugo Radovanovic et je suis actuellement étudiant en BTS SIO première année.
+            Je m'appelle Hugo Radovanovic et je suis actuellement
+            étudiant en BTS SIO première année.
 
-Je suis intéressé par le domaine de l'informatique, notamment le développement web, les nouvelles technologies et la création de sites internet.
+            Je suis intéressé par le domaine de l'informatique,
+            notamment le développement web, les nouvelles technologies
+            et la création de sites internet.
 
-À travers ce portfolio, je souhaite présenter mon parcours, mes compétences, les différents projets réalisés ainsi que les travaux pratiques effectués durant ma année.
+            À travers ce portfolio, je souhaite présenter mon parcours,
+            mes compétences, les différents projets réalisés ainsi que
+            les travaux pratiques effectués durant ma année.
 
-Mon objectif est de continuer à développer mes connaissances et d'acquérir de nouvelles compétences professionnelles.
+            Mon objectif est de continuer à développer mes connaissances
+            et d'acquérir de nouvelles compétences professionnelles.
         </p>
     </div>
 </section>
@@ -280,22 +294,34 @@ Mon objectif est de continuer à développer mes connaissances et d'acquérir de
 
         <div class="carte">
             <h3>HTML</h3>
-            <p>Je sais créer la structure d'une page web avec des titres, des paragraphes, des images, des liens et des formulaires.</p>
+            <p>
+                Je sais créer la structure d'une page web avec des titres,
+                des paragraphes, des images, des liens et des formulaires.
+            </p>
         </div>
 
         <div class="carte">
             <h3>CSS</h3>
-            <p>Je sais personnaliser l'apparence d'un site web : couleurs, polices, tailles, marges, animations et mise en page.</p>
+            <p>
+                Je sais personnaliser l'apparence d'un site web :
+                couleurs, polices, tailles, marges, animations et mise en page.
+            </p>
         </div>
 
         <div class="carte">
             <h3>JavaScript</h3>
-            <p>J'apprends à rendre les pages web interactives grâce aux variables, aux fonctions, aux conditions et aux événements.</p>
+            <p>
+                J'apprends à rendre les pages web interactives grâce
+                aux variables, aux fonctions, aux conditions et aux événements.
+            </p>
         </div>
 
         <div class="carte">
             <h3>Autres outils</h3>
-            <p>J'utilise Visual Studio Code pour écrire et modifier mon code, ainsi que mon navigateur pour tester mes pages web.</p>
+            <p>
+                J'utilise Visual Studio Code pour écrire et modifier mon code,
+                ainsi que mon navigateur pour tester mes pages web.
+            </p>
         </div>
 
     </div>
@@ -312,34 +338,50 @@ Mon objectif est de continuer à développer mes connaissances et d'acquérir de
         <div class="carte">
             <h3>TP 01 : Virtualisation</h3>
             <p><strong>Objectif :</strong>
-            Mettre en place une VM</p>
+                Mettre en place une VM
+            </p>
 
             <p><strong>Réalisation :</strong>
-            Création et configuration d'une machine virtuelle (VM) à l'aide de VirtualBox, avec installation d'un système d'exploitation </p>
+                Création et configuration d'une machine virtuelle (VM)
+                à l'aide de VirtualBox, avec installation d'un système
+                d'exploitation.
+            </p>
 
             <p><strong>Apprentissage :</strong>
-            Apprentissage de la virtualisation, découverte du fonctionnement d'une machine virtuelle, installation et configuration d'un système d'exploitation, ainsi que la gestion d'un environnement informatique isolé.</p>
+                Apprentissage de la virtualisation, découverte du
+                fonctionnement d'une machine virtuelle, installation
+                et configuration d'un système d'exploitation, ainsi que
+                la gestion d'un environnement informatique isolé.
+            </p>
         </div>
 
         <div class="carte">
-            <h3>TP 02 : Parametrages Windows </h3>
+            <h3>TP 02 : Parametrages Windows</h3>
             <p><strong>Objectif :</strong>
-            Paramétrage Windows</p>
+                Paramétrage Windows
+            </p>
 
             <p><strong>Réalisation :</strong>
-            Création des comptes utilisateurs ,des accès...</p>
+                Création des comptes utilisateurs, des accès...
+            </p>
 
             <p><strong>Apprentissage :</strong>
-            J'ai appris à paramétrer un Windows, grâce à la création de comptes utilisateurs ainsi ques les permissions et les droits administrateurs</p>
+                J'ai appris à paramétrer un Windows, grâce à la création
+                de comptes utilisateurs ainsi que les permissions et
+                les droits administrateurs.
+            </p>
         </div>
 
         <div class="carte">
             <h3>TP 03 : Simulateur réseau</h3>
             <p><strong>Objectif :</strong>
-            Apprendre à utiliser un simulateur réseau</p>
+                Apprendre à utiliser un simulateur réseau
+            </p>
 
             <p><strong>Apprentissage :</strong>
-            J'ai appris à utiliser un simulateur réseau et à comprendre ce qu'est une IP, un routage, un Switch, et un hub </p>
+                J'ai appris à utiliser un simulateur réseau et à comprendre
+                ce qu'est une IP, un routage, un Switch et un hub.
+            </p>
         </div>
 
     </div>
@@ -353,40 +395,105 @@ Mon objectif est de continuer à développer mes connaissances et d'acquérir de
 
     <div class="carte">
 
+        <!-- TP 01 -->
+
         <div class="lab">
             <div class="numero">01</div>
-            <div>
-                <h3>[Virtualisation]</h3>
-                
-                <object class="pdf" data="TP_Réalisé/TP01_VirtualBox.pdf" type="application/pdf">
-                    <p> Le PDF ne s'affiche pas : <a href="TP_Réealisé/TP01_VirtualBox.pdf">ouvrir le pdf</a>.</p>
-                </object>
 
+            <div>
+                <h3>Virtualisation</h3>
+
+                <a class="lien-telechargement"
+                   href="TP_Réalisé/TP01_VirtualBox.pdf"
+                   download>
+                    Télécharger le TP 01
+                </a>
+
+                <object class="pdf"
+                        data="TP_Réalisé/TP01_VirtualBox.pdf"
+                        type="application/pdf">
+                    <p>
+                        Le PDF ne s'affiche pas :
+                        <a href="TP_Réalisé/TP01_VirtualBox.pdf">
+                            ouvrir le PDF
+                        </a>.
+                    </p>
+                </object>
             </div>
         </div>
+
+        <!-- TP 02 -->
 
         <div class="lab">
             <div class="numero">02</div>
+
             <div>
                 <h3>Paramétrage Windows</h3>
-                 <object class="pdf" data="TP_Réalisé/TP02_Parametrages_Windows.pdf" type="application/pdf">
-                    <p> Le PDF ne s'affiche pas : <a href="TP_Réealisé/TP02_Parametrages_Windows">ouvrir le pdf</a>.</p>
+
+                <a class="lien-telechargement"
+                   href="TP_Réalisé/TP02_Parametrages_Windows.pdf"
+                   download>
+                    Télécharger le TP 02
+                </a>
+
+                <object class="pdf"
+                        data="TP_Réalisé/TP02_Parametrages_Windows.pdf"
+                        type="application/pdf">
+                    <p>
+                        Le PDF ne s'affiche pas :
+                        <a href="TP_Réalisé/TP02_Parametrages_Windows.pdf">
+                            ouvrir le PDF
+                        </a>.
+                    </p>
                 </object>
             </div>
         </div>
 
+        <!-- TP 03 -->
+
         <div class="lab">
             <div class="numero">03</div>
+
             <div>
                 <h3>Simulateur réseau</h3>
-                 <object class="pdf" data="TP_Réalisé/TP3a_Simulateur.pdf" type="application/pdf">
-                    <p> Le PDF ne s'affiche pas : <a href="TP_Réealisé/TP3a_Simulateur">ouvrir le pdf</a>.</p>
+
+                <a class="lien-telechargement"
+                   href="TP_Réalisé/TP03_Simulateur_reseau.zip"
+                   download>
+                    Télécharger le TP 03
+                </a>
+
+                <object class="pdf"
+                        data="TP_Réalisé/TP3a_Simulateur.pdf"
+                        type="application/pdf">
+                    <p>
+                        Le PDF ne s'affiche pas :
+                        <a href="TP_Réalisé/TP3a_Simulateur.pdf">
+                            ouvrir le PDF 3a
+                        </a>.
+                    </p>
                 </object>
-                <object class="pdf" data="TP_Réalisé/TP3b_Simulateur.pdf" type="application/pdf">
-                    <p> Le PDF ne s'affiche pas : <a href="TP_Réealisé/TP3b_Simulateur">ouvrir le pdf</a>.</p>
+
+                <object class="pdf"
+                        data="TP_Réalisé/TP3b_Simulateur.pdf"
+                        type="application/pdf">
+                    <p>
+                        Le PDF ne s'affiche pas :
+                        <a href="TP_Réalisé/TP3b_Simulateur.pdf">
+                            ouvrir le PDF 3b
+                        </a>.
+                    </p>
                 </object>
-                <object class="pdf" data="TP_Réalisé/TP3c_Simulateur.pdf" type="application/pdf">
-                    <p> Le PDF ne s'affiche pas : <a href="TP_Réealisé/TP3c_Simulateur">ouvrir le pdf</a>.</p>
+
+                <object class="pdf"
+                        data="TP_Réalisé/TP3c_Simulateur.pdf"
+                        type="application/pdf">
+                    <p>
+                        Le PDF ne s'affiche pas :
+                        <a href="TP_Réalisé/TP3c_Simulateur.pdf">
+                            ouvrir le PDF 3c
+                        </a>.
+                    </p>
                 </object>
             </div>
         </div>
@@ -403,7 +510,7 @@ Mon objectif est de continuer à développer mes connaissances et d'acquérir de
     <div class="carte">
         <h3>Une question ?</h3>
         <p>Email : hugo.radov@gmail.com</p>
-        <p>GitHub : Hugordvnv </p>
+        <p>GitHub : Hugordvnv</p>
     </div>
 </section>
 
