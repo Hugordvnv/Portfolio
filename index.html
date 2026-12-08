@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #090a12;
+    color: #f3f4fb;
+    line-height: 1.6;
+}
+
+/* MENU */
+
+header {
+    background: #111321;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #292b40;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+/* ACCUEIL */
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.hero {
+    padding: 100px 0;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #a4a8bd;
+    max-width: 600px;
+    font-size: 18px;
+}
+
+.bouton {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 22px;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    color: #090a12;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+
+section {
+    margin-bottom: 70px;
+    scroll-margin-top: 100px;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.titre {
+    color: #a78bfa;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+/* CARTES */
+
+.carte {
+    background: #171a2b;
+    border: 1px solid #292b40;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.carte h3 {
+    color: #a78bfa;
+    margin-bottom: 10px;
+}
+
+.carte p {
+    color: #a4a8bd;
+}
+
+/* COMPETENCES */
+
+.competences {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.competences .carte {
+    text-align: center;
+}
+
+/* PROJETS */
+
+.projets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* LABS */
+
+.lab {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.numero {
+    color: #a78bfa;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111321;
+    text-align: center;
+    padding: 25px;
+    color: #a4a8bd;
+    border-top: 1px solid #292b40;
+}
+
+/* TELEPHONE */
+
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .competences,
+    .projets {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">MON PORTFOLIO.</div>
+
+        <div>
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#competences">Compétences</a>
+            <a href="#projets">Projets</a>
+            <a href="#labs">Labs / TP</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+
+<div class="hero" id="accueil">
+    <p class="titre">Portfolio étudiant</p>
+
+    <h1>Bonjour, moi c'est<br>
+    <span>Hugo</span>.</h1>
+
+    <p>
+        Bienvenue sur mon portfolio.
+        Je suis étudiant en BTS SIO
+        et je vous présente ici mon parcours,
+        mes compétences et mes réalisations.
+    </p>
+
+    <a href="#projets" class="bouton">
+        Découvrir mes projets
+    </a>
+</div>
+
+<!-- A PROPOS -->
+
+<section id="apropos">
+    <p class="titre">01 / Présentation</p>
+    <h2>À propos de moi</h2>
+
+    <div class="carte">
+        <p>
+            Je m'appelle Hugo Radovanovic.
+            Je suis actuellement en BTS SIO.
+            Je suis intéressé par l'informatique,
+            le développement web et les nouvelles technologies.
+        </p>
+
+        <p>
+            Bonjour et bienvenue sur mon portfolio !
+
+Je m'appelle Hugo Radovanovic et je suis actuellement étudiant en BTS SIO première année.
+
+Je suis intéressé par le domaine de l'informatique, notamment le développement web, les nouvelles technologies et la création de sites internet.
+
+À travers ce portfolio, je souhaite présenter mon parcours, mes compétences, les différents projets réalisés ainsi que les travaux pratiques effectués durant ma année.
+
+Mon objectif est de continuer à développer mes connaissances et d'acquérir de nouvelles compétences professionnelles.
+        </p>
+    </div>
+</section>
+
+<!-- COMPETENCES -->
+
+<section id="competences">
+    <p class="titre">02 / Savoir-faire</p>
+    <h2>Mes compétences</h2>
+
+    <div class="competences">
+
+        <div class="carte">
+            <h3>HTML</h3>
+            <p>Je sais créer la structure d'une page web avec des titres, des paragraphes, des images, des liens et des formulaires.</p>
+        </div>
+
+        <div class="carte">
+            <h3>CSS</h3>
+            <p>Je sais personnaliser l'apparence d'un site web : couleurs, polices, tailles, marges, animations et mise en page.</p>
+        </div>
+
+        <div class="carte">
+            <h3>JavaScript</h3>
+            <p>J'apprends à rendre les pages web interactives grâce aux variables, aux fonctions, aux conditions et aux événements.</p>
+        </div>
+
+        <div class="carte">
+            <h3>Autres outils</h3>
+            <p>J'utilise Visual Studio Code pour écrire et modifier mon code, ainsi que mon navigateur pour tester mes pages web.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJETS -->
+
+<section id="projets">
+    <p class="titre">03 / Réalisations</p>
+    <h2>Mes projets</h2>
+
+    <div class="projets">
+
+        <div class="carte">
+            <h3>TP 01 : Virtualisation</h3>
+            <p><strong>Objectif :</strong>
+            Mettre en place une VM</p>
+
+            <p><strong>Réalisation :</strong>
+            Création et configuration d'une machine virtuelle (VM) à l'aide de VirtualBox, avec installation d'un système d'exploitation </p>
+
+            <p><strong>Apprentissage :</strong>
+            Apprentissage de la virtualisation, découverte du fonctionnement d'une machine virtuelle, installation et configuration d'un système d'exploitation, ainsi que la gestion d'un environnement informatique isolé.</p>
+        </div>
+
+        <div class="carte">
+            <h3>TP 02 : Parametrages Windows </h3>
+            <p><strong>Objectif :</strong>
+            Paramétrage Windows</p>
+
+            <p><strong>Réalisation :</strong>
+            Création des comptes utilisateurs ,des accès...</p>
+
+            <p><strong>Apprentissage :</strong>
+            J'ai appris à paramétrer un Windows, grâce à la création de comptes utilisateurs ainsi ques les permissions et les droits administrateurs</p>
+        </div>
+
+        <div class="carte">
+            <h3>TP 03 : Simulateur réseau</h3>
+            <p><strong>Objectif :</strong>
+            Apprendre à utiliser un simulateur réseau</p>
+
+            <p><strong>Apprentissage :</strong>
+            J'ai appris à utiliser un simulateur réseau et à comprendre ce qu'est une IP, un routage, un Switch, et un hub/p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LABS / TP -->
+
+<section id="labs">
+    <p class="titre">04 / En pratique</p>
+    <h2>Mes Labs / TP</h2>
+
+    <div class="carte">
+
+        <div class="lab">
+            <div class="numero">01</div>
+            <div>
+                <h3>[Virtualisation]</h3>
+                <p></p>
+            </div>
+        </div>
+
+        <div class="lab">
+            <div class="numero">02</div>
+            <div>
+                <h3>Paramétrage Windows</h3>
+                <p></p>
+            </div>
+        </div>
+
+        <div class="lab">
+            <div class="numero">03</div>
+            <div>
+                <h3>Simulateur réseau</h3>
+                <p></p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <p class="titre">05 / Contact</p>
+    <h2>Me contacter</h2>
+
+    <div class="carte">
+        <h3>Une question ?</h3>
+        <p>Email : hugo.radov@gmail.com</p>
+        <p>GitHub : </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>© <span id="annee"></span> - Hugo Radovanovic</p>
+    <p>Mon portfolio étudiant</p>
+</footer>
+
+<script>
+    // Afficher automatiquement l'année actuelle
+    const annee = new Date().getFullYear();
+
+    document.querySelector("#annee").textContent = annee;
+
+    console.log("Bienvenue sur mon portfolio !");
+</script>
+
+</body>
+</html>
