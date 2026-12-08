@@ -1,533 +1,1451 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    scroll-behavior: smooth;
-}
+    <title>Portfolio - Hugo Radovanovic</title>
 
-body {
-    font-family: Arial, sans-serif;
-    background: #090a12;
-    color: #f3f4fb;
-    line-height: 1.6;
-}
+    <style>
 
-header {
-    background: #111321;
-    padding: 20px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    border-bottom: 1px solid #292b40;
-}
+    /* =========================
+       CONFIGURATION GENERALE
+    ========================= */
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1100px;
-    margin: auto;
-}
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
 
-.logo {
-    font-size: 22px;
-    font-weight: bold;
-    color: #a78bfa;
-}
+    :root {
+        --fond: #090a12;
+        --fond-secondaire: #111321;
+        --carte: #171a2b;
+        --violet: #a78bfa;
+        --bleu: #60a5fa;
+        --texte: #f3f4fb;
+        --gris: #a4a8bd;
+        --bordure: #292b40;
+    }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 18px;
-    transition: 0.3s;
-}
+    body {
+        font-family: Arial, sans-serif;
+        background: var(--fond);
+        color: var(--texte);
+        line-height: 1.7;
+    }
 
-nav a:hover {
-    color: #a78bfa;
-}
+    a {
+        text-decoration: none;
+    }
 
-main {
-    max-width: 1050px;
-    margin: auto;
-    padding: 30px 20px;
-}
+    /* =========================
+       BARRE DE NAVIGATION
+    ========================= */
 
-.hero {
-    padding: 100px 0;
-}
+    header {
+        background: var(--fond-secondaire);
+        padding: 18px 5%;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid var(--bordure);
+    }
 
-.hero h1 {
-    font-size: 55px;
-    margin: 20px 0;
-}
-
-.hero h1 span {
-    color: #a78bfa;
-}
-
-.hero p {
-    color: #a4a8bd;
-    max-width: 600px;
-    font-size: 18px;
-}
-
-.bouton {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 22px;
-    background: linear-gradient(90deg, #a78bfa, #60a5fa);
-    color: #090a12;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-section {
-    margin-bottom: 70px;
-    scroll-margin-top: 100px;
-}
-
-h2 {
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.titre {
-    color: #a78bfa;
-    text-transform: uppercase;
-    font-size: 13px;
-    letter-spacing: 3px;
-}
-
-.carte {
-    background: #171a2b;
-    border: 1px solid #292b40;
-    padding: 25px;
-    border-radius: 15px;
-    margin-top: 15px;
-}
-
-.carte h3 {
-    color: #a78bfa;
-    margin-bottom: 10px;
-}
-
-.carte p {
-    color: #a4a8bd;
-}
-
-.competences {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-}
-
-.competences .carte {
-    text-align: center;
-}
-
-.projets {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.lab {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.numero {
-    color: #a78bfa;
-    font-size: 25px;
-    font-weight: bold;
-}
-
-/* BOUTONS DE TELECHARGEMENT */
-
-.lien-telechargement {
-    display: inline-block;
-    margin: 8px 0 15px;
-    padding: 10px 16px;
-    background: linear-gradient(90deg, #a78bfa, #60a5fa);
-    color: #090a12;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.lien-telechargement:hover {
-    opacity: 0.85;
-}
-
-.pdf {
-    display: block;
-    width: 100%;
-    height: 400px;
-    margin-top: 15px;
-    border: 1px solid #292b40;
-    border-radius: 8px;
-}
-
-footer {
-    background: #111321;
-    text-align: center;
-    padding: 25px;
-    color: #a4a8bd;
-    border-top: 1px solid #292b40;
-}
-
-@media (max-width: 700px) {
     nav {
-        flex-direction: column;
-        gap: 15px;
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 23px;
+        font-weight: bold;
+        color: var(--violet);
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
     }
 
     nav a {
-        margin: 5px;
+        color: white;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: var(--violet);
+    }
+
+    .menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    /* =========================
+       CONTENU GENERAL
+    ========================= */
+
+    main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 30px 25px;
+    }
+
+    section {
+        margin-bottom: 100px;
+        scroll-margin-top: 100px;
+    }
+
+    .titre {
+        color: var(--violet);
+        text-transform: uppercase;
+        letter-spacing: 3px;
         font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 32px;
+        margin-bottom: 25px;
+    }
+
+    h3 {
+        color: var(--violet);
+        margin-bottom: 12px;
+    }
+
+    p {
+        color: var(--gris);
+        margin-bottom: 12px;
+    }
+
+    /* =========================
+       BOUTONS
+    ========================= */
+
+    .bouton {
+        display: inline-block;
+        padding: 12px 23px;
+        margin-top: 20px;
+        background: linear-gradient(90deg, var(--violet), var(--bleu));
+        color: #090a12;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .bouton:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 5px 20px #a78bfa55;
+    }
+
+    .bouton-secondaire {
+        display: inline-block;
+        padding: 10px 18px;
+        border: 1px solid var(--violet);
+        color: var(--violet);
+        border-radius: 8px;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    .bouton-secondaire:hover {
+        background: var(--violet);
+        color: var(--fond);
+    }
+
+    /* =========================
+       ACCUEIL
+    ========================= */
+
+    .hero {
+        min-height: 520px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 70px 0;
     }
 
     .hero h1 {
-        font-size: 38px;
+        font-size: 58px;
+        margin: 15px 0;
+        line-height: 1.2;
     }
 
-    .competences,
-    .projets {
-        grid-template-columns: 1fr;
+    .hero h1 span {
+        color: var(--violet);
     }
-}
-</style>
+
+    .hero p {
+        max-width: 650px;
+        font-size: 18px;
+    }
+
+    .hero .sous-titre {
+        color: var(--bleu);
+        font-weight: bold;
+    }
+
+    /* =========================
+       CARTES
+    ========================= */
+
+    .carte {
+        background: var(--carte);
+        border: 1px solid var(--bordure);
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 18px;
+        transition: 0.3s;
+    }
+
+    .carte:hover {
+        transform: translateY(-5px);
+        border-color: var(--violet);
+    }
+
+    .grille {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    /* =========================
+       COMPETENCES
+    ========================= */
+
+    .competences {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .competences .carte {
+        text-align: center;
+    }
+
+    .competences h3 {
+        font-size: 22px;
+    }
+
+    .barre {
+        width: 100%;
+        height: 7px;
+        background: #292b40;
+        border-radius: 10px;
+        margin-top: 15px;
+        overflow: hidden;
+    }
+
+    .progression {
+        height: 100%;
+        background: linear-gradient(90deg, var(--violet), var(--bleu));
+        border-radius: 10px;
+    }
+
+    /* =========================
+       FORMATION ET CV
+    ========================= */
+
+    .timeline {
+        border-left: 2px solid var(--violet);
+        padding-left: 25px;
+        margin-left: 10px;
+    }
+
+    .timeline-item {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -33px;
+        top: 8px;
+        width: 13px;
+        height: 13px;
+        background: var(--violet);
+        border-radius: 50%;
+    }
+
+    /* =========================
+       LETTRE DE MOTIVATION
+    ========================= */
+
+    .lettre {
+        line-height: 1.9;
+        text-align: justify;
+    }
+
+    .lettre p {
+        margin-bottom: 18px;
+    }
+
+    /* =========================
+       TP ET PROJETS
+    ========================= */
+
+    .numero {
+        color: var(--violet);
+        font-size: 27px;
+        font-weight: bold;
+    }
+
+    .etape {
+        margin: 10px 0;
+        padding-left: 15px;
+        border-left: 2px solid var(--violet);
+    }
+
+    .etape p {
+        margin-bottom: 5px;
+    }
+
+    .telechargement {
+        display: inline-block;
+        padding: 10px 16px;
+        background: linear-gradient(90deg, var(--violet), var(--bleu));
+        color: var(--fond);
+        border-radius: 7px;
+        font-weight: bold;
+        margin: 10px 5px 10px 0;
+        transition: 0.3s;
+    }
+
+    .telechargement:hover {
+        opacity: 0.8;
+    }
+
+    .pdf {
+        display: block;
+        width: 100%;
+        height: 350px;
+        border: 1px solid var(--bordure);
+        border-radius: 8px;
+        margin-top: 15px;
+    }
+
+    /* =========================
+       VEILLE TECHNOLOGIQUE
+    ========================= */
+
+    .veille-date {
+        color: var(--bleu);
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+        text-align: center;
+    }
+
+    .contact a {
+        color: var(--violet);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        background: var(--fond-secondaire);
+        text-align: center;
+        padding: 30px;
+        border-top: 1px solid var(--bordure);
+    }
+
+    footer p {
+        margin: 5px;
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================= */
+
+    .apparition {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .apparition.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 850px) {
+
+        .menu-btn {
+            display: block;
+        }
+
+        nav {
+            flex-wrap: wrap;
+        }
+
+        nav ul {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+
+        nav ul.active {
+            display: flex;
+        }
+
+        .competences {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .grille,
+        .competences {
+            grid-template-columns: 1fr;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+        }
+
+        h2 {
+            font-size: 26px;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .pdf {
+            height: 250px;
+        }
+    }
+
+    </style>
 </head>
 
 <body>
 
-<header>
-    <nav>
-        <div class="logo">MON PORTFOLIO.</div>
+<!-- =========================
+     NAVIGATION
+========================= -->
 
-        <div>
-            <a href="#accueil">Accueil</a>
-            <a href="#apropos">À propos</a>
-            <a href="#competences">Compétences</a>
-            <a href="#projets">Projets</a>
-            <a href="#labs">Labs / TP</a>
-            <a href="#contact">Contact</a>
-        </div>
+<header>
+
+    <nav>
+
+        <div class="logo">HUGO.</div>
+
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false">☰</button>
+
+        <ul id="menu">
+
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#cv">CV</a></li>
+            <li><a href="#lettre">Lettre</a></li>
+            <li><a href="#tp">TP</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#veille">Veille</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
     </nav>
+
 </header>
+
 
 <main>
 
-<!-- ACCUEIL -->
+<!-- =========================
+     1. ACCUEIL
+========================= -->
 
-<div class="hero" id="accueil">
-    <p class="titre">Portfolio étudiant</p>
+<section class="hero apparition" id="accueil">
 
-    <h1>Bonjour, moi c'est<br>
-    <span>Hugo</span>.</h1>
+    <p class="titre">PORTFOLIO ÉTUDIANT BTS SIO</p>
+
+    <p class="sous-titre">Bienvenue sur mon espace professionnel</p>
+
+    <h1>
+        Bonjour, moi c'est<br>
+        <span>Hugo Radovanovic.</span>
+    </h1>
 
     <p>
-        Bienvenue sur mon portfolio.
-        Je suis étudiant en BTS SIO
-        et je vous présente ici mon parcours,
-        mes compétences et mes réalisations.
+        Étudiant en BTS Services Informatiques aux Organisations,
+        je suis passionné par l'informatique, le développement web
+        et les nouvelles technologies.
+
+        À travers ce portfolio, je vous présente mon parcours,
+        mes compétences et les projets que j'ai réalisés.
     </p>
 
-    <a href="#projets" class="bouton">
-        Découvrir mes projets
-    </a>
-</div>
+    <p>
+        « Transformer mes connaissances informatiques en
+        projets concrets et développer mes compétences
+        pour construire mon avenir professionnel. »
+    </p>
 
-<!-- A PROPOS -->
+    <div>
+        <a href="#projets" class="bouton">
+            Découvrir mes projets
+        </a>
 
-<section id="apropos">
+        <a href="#contact" class="bouton-secondaire">
+            Me contacter
+        </a>
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRESENTATION
+========================= -->
+
+<section id="presentation" class="apparition">
+
     <p class="titre">01 / Présentation</p>
+
     <h2>À propos de moi</h2>
 
     <div class="carte">
-        <p>
-            Je m'appelle Hugo Radovanovic.
-            Je suis actuellement en BTS SIO.
-            Je suis intéressé par l'informatique,
-            le développement web et les nouvelles technologies.
-        </p>
 
         <p>
-            Bonjour et bienvenue sur mon portfolio !
-
             Je m'appelle Hugo Radovanovic et je suis actuellement
-            étudiant en BTS SIO première année.
-
-            Je suis intéressé par le domaine de l'informatique,
-            notamment le développement web, les nouvelles technologies
-            et la création de sites internet.
-
-            À travers ce portfolio, je souhaite présenter mon parcours,
-            mes compétences, les différents projets réalisés ainsi que
-            les travaux pratiques effectués durant ma année.
-
-            Mon objectif est de continuer à développer mes connaissances
-            et d'acquérir de nouvelles compétences professionnelles.
+            étudiant en première année de BTS SIO
+            (Services Informatiques aux Organisations).
         </p>
+
+        <p>
+            Je suis intéressé par le domaine de l'informatique,
+            notamment le développement web, les nouvelles
+            technologies et la création de sites internet.
+        </p>
+
+        <p>
+            Durant ma formation, j'ai pu découvrir différents
+            domaines informatiques grâce à des travaux pratiques
+            portant sur la virtualisation, Windows et les réseaux.
+        </p>
+
+        <p>
+            Mon objectif est de continuer à développer mes
+            connaissances et d'acquérir de nouvelles compétences
+            professionnelles.
+        </p>
+
     </div>
+
 </section>
 
-<!-- COMPETENCES -->
 
-<section id="competences">
-    <p class="titre">02 / Savoir-faire</p>
-    <h2>Mes compétences</h2>
+<!-- =========================
+     2. CV
+========================= -->
+
+<section id="cv" class="apparition">
+
+    <p class="titre">02 / Mon parcours</p>
+
+    <h2>Mon CV</h2>
+
+    <div class="carte">
+
+        <h3>Hugo Radovanovic</h3>
+
+        <p>Étudiant en BTS SIO</p>
+
+        <p>
+            Passionné par l'informatique, le développement web
+            et les nouvelles technologies.
+        </p>
+
+        <a href="Documents/CV_Hugo_Radovanovic.pdf"
+           class="telechargement" download>
+            Télécharger mon CV PDF
+        </a>
+
+    </div>
+
+    <div class="carte">
+
+        <h3>Formation</h3>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <h3>BTS SIO</h3>
+
+                <p>
+                    Services Informatiques aux Organisations
+                </p>
+
+                <p>
+                    Première année
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h3 style="margin-top:30px;">Mes compétences informatiques</h3>
 
     <div class="competences">
 
         <div class="carte">
-            <h3>HTML</h3>
+
+            <h3>HTML5</h3>
+
             <p>
-                Je sais créer la structure d'une page web avec des titres,
-                des paragraphes, des images, des liens et des formulaires.
+                Création de la structure de pages web,
+                titres, paragraphes, images et formulaires.
             </p>
+
+            <div class="barre">
+                <div class="progression" style="width:60%"></div>
+            </div>
+
         </div>
 
         <div class="carte">
-            <h3>CSS</h3>
+
+            <h3>CSS3</h3>
+
             <p>
-                Je sais personnaliser l'apparence d'un site web :
-                couleurs, polices, tailles, marges, animations et mise en page.
+                Personnalisation des sites web,
+                couleurs, polices, mises en page et animations.
             </p>
+
+            <div class="barre">
+                <div class="progression" style="width:55%"></div>
+            </div>
+
         </div>
 
         <div class="carte">
+
             <h3>JavaScript</h3>
+
             <p>
-                J'apprends à rendre les pages web interactives grâce
-                aux variables, aux fonctions, aux conditions et aux événements.
+                Apprentissage des variables, fonctions,
+                conditions et événements.
             </p>
+
+            <div class="barre">
+                <div class="progression" style="width:35%"></div>
+            </div>
+
         </div>
 
         <div class="carte">
-            <h3>Autres outils</h3>
+
+            <h3>VirtualBox</h3>
+
             <p>
-                J'utilise Visual Studio Code pour écrire et modifier mon code,
-                ainsi que mon navigateur pour tester mes pages web.
+                Création et configuration de machines virtuelles.
             </p>
+
+            <div class="barre">
+                <div class="progression" style="width:55%"></div>
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <h3>Windows</h3>
+
+            <p>
+                Configuration des comptes utilisateurs,
+                permissions et droits administrateurs.
+            </p>
+
+            <div class="barre">
+                <div class="progression" style="width:55%"></div>
+            </div>
+
+        </div>
+
+        <div class="carte">
+
+            <h3>Réseaux</h3>
+
+            <p>
+                Découverte des adresses IP, du routage,
+                des switches et des hubs.
+            </p>
+
+            <div class="barre">
+                <div class="progression" style="width:40%"></div>
+            </div>
+
         </div>
 
     </div>
+
+    <p style="margin-top:15px;">
+        Autres outils : Visual Studio Code et navigateur web
+        pour le développement et les tests.
+    </p>
+
+    <p>
+        Les niveaux visuels sont indicatifs et peuvent être
+        ajustés selon mon expérience réelle.
+    </p>
+
 </section>
 
-<!-- PROJETS -->
 
-<section id="projets">
-    <p class="titre">03 / Réalisations</p>
-    <h2>Mes projets</h2>
+<!-- =========================
+     3. LETTRE DE MOTIVATION
+========================= -->
 
-    <div class="projets">
+<section id="lettre" class="apparition">
+
+    <p class="titre">03 / Candidature</p>
+
+    <h2>Lettre de motivation</h2>
+
+    <div class="grille">
+
+        <!-- FRANCAIS -->
 
         <div class="carte">
-            <h3>TP 01 : Virtualisation</h3>
-            <p><strong>Objectif :</strong>
-                Mettre en place une VM
-            </p>
 
-            <p><strong>Réalisation :</strong>
-                Création et configuration d'une machine virtuelle (VM)
-                à l'aide de VirtualBox, avec installation d'un système
-                d'exploitation.
-            </p>
+            <h3>Version française</h3>
 
-            <p><strong>Apprentissage :</strong>
-                Apprentissage de la virtualisation, découverte du
-                fonctionnement d'une machine virtuelle, installation
-                et configuration d'un système d'exploitation, ainsi que
-                la gestion d'un environnement informatique isolé.
-            </p>
+            <div class="lettre">
+
+                <p>Madame, Monsieur,</p>
+
+                <p>
+                    Actuellement étudiant en première année de BTS
+                    Services Informatiques aux Organisations
+                    (BTS SIO), je suis à la recherche d'un stage
+                    dans le domaine de l'informatique afin de
+                    mettre en pratique les connaissances acquises
+                    durant ma formation et de développer mes
+                    compétences professionnelles.
+                </p>
+
+                <p>
+                    Au cours de ma formation, j'ai découvert
+                    plusieurs domaines de l'informatique,
+                    notamment le développement web, les systèmes
+                    informatiques et les réseaux.
+                </p>
+
+                <p>
+                    J'ai également réalisé différents travaux
+                    pratiques qui m'ont permis de développer
+                    mes compétences techniques et ma capacité
+                    à résoudre des problèmes.
+                </p>
+
+                <p>
+                    Sérieux, motivé et curieux, je souhaite
+                    intégrer votre entreprise afin de découvrir
+                    le fonctionnement d'un environnement
+                    professionnel et d'apprendre auprès
+                    de professionnels.
+                </p>
+
+                <p>
+                    Je vous remercie de l'attention portée
+                    à ma candidature.
+                </p>
+
+                <p>
+                    Veuillez agréer, Madame, Monsieur,
+                    mes salutations distinguées.
+                </p>
+
+                <p><strong>Hugo Radovanovic</strong></p>
+
+            </div>
+
+            <a href="Documents/Lettre_Motivation_FR.pdf"
+               class="telechargement" download>
+                Télécharger en PDF
+            </a>
+
         </div>
 
-        <div class="carte">
-            <h3>TP 02 : Parametrages Windows</h3>
-            <p><strong>Objectif :</strong>
-                Paramétrage Windows
-            </p>
 
-            <p><strong>Réalisation :</strong>
-                Création des comptes utilisateurs, des accès...
-            </p>
-
-            <p><strong>Apprentissage :</strong>
-                J'ai appris à paramétrer un Windows, grâce à la création
-                de comptes utilisateurs ainsi que les permissions et
-                les droits administrateurs.
-            </p>
-        </div>
+        <!-- ANGLAIS -->
 
         <div class="carte">
-            <h3>TP 03 : Simulateur réseau</h3>
-            <p><strong>Objectif :</strong>
-                Apprendre à utiliser un simulateur réseau
-            </p>
 
-            <p><strong>Apprentissage :</strong>
-                J'ai appris à utiliser un simulateur réseau et à comprendre
-                ce qu'est une IP, un routage, un Switch et un hub.
-            </p>
+            <h3>English version</h3>
+
+            <div class="lettre">
+
+                <p>Dear Sir or Madam,</p>
+
+                <p>
+                    I am currently a first-year student in a
+                    BTS SIO (IT Services for Organizations)
+                    program, and I am looking for an internship
+                    in the IT field to apply the knowledge
+                    I have gained during my studies and
+                    develop my professional skills.
+                </p>
+
+                <p>
+                    During my training, I have discovered
+                    several areas of IT, including web
+                    development, computer systems and networks.
+                </p>
+
+                <p>
+                    I have also completed practical assignments
+                    that have helped me improve my technical
+                    skills and my ability to solve problems.
+                </p>
+
+                <p>
+                    I am serious, motivated and curious.
+                    I would like to join your company to
+                    discover a professional working environment,
+                    learn from experienced employees and
+                    contribute to the tasks assigned to me.
+                </p>
+
+                <p>
+                    Thank you for considering my application.
+                </p>
+
+                <p>Yours faithfully,</p>
+
+                <p><strong>Hugo Radovanovic</strong></p>
+
+            </div>
+
+            <a href="Documents/Lettre_Motivation_EN.pdf"
+               class="telechargement" download>
+                Download PDF
+            </a>
+
         </div>
 
     </div>
+
 </section>
 
-<!-- LABS / TP -->
 
-<section id="labs">
-    <p class="titre">04 / En pratique</p>
-    <h2>Mes Labs / TP</h2>
+<!-- =========================
+     4. TRAVAUX PRATIQUES
+========================= -->
+
+<section id="tp" class="apparition">
+
+    <p class="titre">04 / Travaux pratiques</p>
+
+    <h2>Mes TP réalisés</h2>
+
+    <p>
+        Cette partie regroupe les travaux pratiques réalisés
+        durant ma formation en BTS SIO.
+    </p>
+
+
+    <!-- TP 01 -->
 
     <div class="carte">
 
-        <!-- TP 01 -->
+        <div class="numero">TP 01</div>
 
-        <div class="lab">
-            <div class="numero">01</div>
+        <h3>Virtualisation avec VirtualBox</h3>
 
-            <div>
-                <h3>Virtualisation</h3>
+        <p>
+            <strong>Objectif :</strong>
+            mettre en place une machine virtuelle.
+        </p>
 
-                <a class="lien-telechargement"
-                   href="TP_Réalisé/TP01_VirtualBox.pdf"
-                   download>
-                    Télécharger le TP 01
-                </a>
+        <p><strong>Étapes de réalisation :</strong></p>
 
-                <object class="pdf"
-                        data="TP_Réalisé/TP01_VirtualBox.pdf"
-                        type="application/pdf">
-                    <p>
-                        Le PDF ne s'affiche pas :
-                        <a href="TP_Réalisé/TP01_VirtualBox.pdf">
-                            ouvrir le PDF
-                        </a>.
-                    </p>
-                </object>
-            </div>
+        <div class="etape">
+            <p>01. Découverte du logiciel VirtualBox.</p>
+            <p>02. Création d'une nouvelle machine virtuelle.</p>
+            <p>03. Configuration des paramètres de la machine.</p>
+            <p>04. Installation d'un système d'exploitation.</p>
+            <p>05. Découverte du fonctionnement de la machine virtuelle.</p>
         </div>
 
-        <!-- TP 02 -->
+        <p>
+            <strong>Compétences acquises :</strong>
+            comprendre la virtualisation, créer et configurer
+            une machine virtuelle et installer un système
+            d'exploitation.
+        </p>
 
-        <div class="lab">
-            <div class="numero">02</div>
+        <a href="TP_Réalisé/TP01_VirtualBox.pdf"
+           class="telechargement" download>
+            Télécharger le TP 01
+        </a>
 
-            <div>
-                <h3>Paramétrage Windows</h3>
+        <object class="pdf"
+                data="TP_Réalisé/TP01_VirtualBox.pdf"
+                type="application/pdf">
 
-                <a class="lien-telechargement"
-                   href="TP_Réalisé/TP02_Parametrages_Windows.pdf"
-                   download>
-                    Télécharger le TP 02
+            <p>
+                Le PDF ne s'affiche pas.
+                <a href="TP_Réalisé/TP01_VirtualBox.pdf">
+                    Ouvrir le document
                 </a>
+            </p>
 
-                <object class="pdf"
-                        data="TP_Réalisé/TP02_Parametrages_Windows.pdf"
-                        type="application/pdf">
-                    <p>
-                        Le PDF ne s'affiche pas :
-                        <a href="TP_Réalisé/TP02_Parametrages_Windows.pdf">
-                            ouvrir le PDF
-                        </a>.
-                    </p>
-                </object>
-            </div>
+        </object>
+
+    </div>
+
+
+    <!-- TP 02 -->
+
+    <div class="carte">
+
+        <div class="numero">TP 02</div>
+
+        <h3>Paramétrage Windows</h3>
+
+        <p>
+            <strong>Objectif :</strong>
+            apprendre à configurer un système Windows.
+        </p>
+
+        <p><strong>Étapes de réalisation :</strong></p>
+
+        <div class="etape">
+            <p>01. Découverte des paramètres Windows.</p>
+            <p>02. Création de comptes utilisateurs.</p>
+            <p>03. Configuration des accès.</p>
+            <p>04. Gestion des permissions.</p>
+            <p>05. Découverte des droits administrateurs.</p>
         </div>
 
-        <!-- TP 03 -->
+        <p>
+            <strong>Compétences acquises :</strong>
+            configuration de Windows, gestion des comptes
+            utilisateurs et compréhension des droits d'accès.
+        </p>
 
-        <div class="lab">
-            <div class="numero">03</div>
+        <a href="TP_Réalisé/TP02_Parametrages_Windows.pdf"
+           class="telechargement" download>
+            Télécharger le TP 02
+        </a>
 
-            <div>
-                <h3>Simulateur réseau</h3>
+        <object class="pdf"
+                data="TP_Réalisé/TP02_Parametrages_Windows.pdf"
+                type="application/pdf">
 
-                <a class="lien-telechargement"
-                   href="TP_Réalisé/TP03_Simulateur_reseau.zip"
-                   download>
-                    Télécharger le TP 03
+            <p>
+                Le PDF ne s'affiche pas.
+                <a href="TP_Réalisé/TP02_Parametrages_Windows.pdf">
+                    Ouvrir le document
                 </a>
+            </p>
 
-                <object class="pdf"
-                        data="TP_Réalisé/TP3a_Simulateur.pdf"
-                        type="application/pdf">
-                    <p>
-                        Le PDF ne s'affiche pas :
-                        <a href="TP_Réalisé/TP3a_Simulateur.pdf">
-                            ouvrir le PDF 3a
-                        </a>.
-                    </p>
-                </object>
+        </object>
 
-                <object class="pdf"
-                        data="TP_Réalisé/TP3b_Simulateur.pdf"
-                        type="application/pdf">
-                    <p>
-                        Le PDF ne s'affiche pas :
-                        <a href="TP_Réalisé/TP3b_Simulateur.pdf">
-                            ouvrir le PDF 3b
-                        </a>.
-                    </p>
-                </object>
+    </div>
 
-                <object class="pdf"
-                        data="TP_Réalisé/TP3c_Simulateur.pdf"
-                        type="application/pdf">
-                    <p>
-                        Le PDF ne s'affiche pas :
-                        <a href="TP_Réalisé/TP3c_Simulateur.pdf">
-                            ouvrir le PDF 3c
-                        </a>.
-                    </p>
-                </object>
-            </div>
+
+    <!-- TP 03 -->
+
+    <div class="carte">
+
+        <div class="numero">TP 03</div>
+
+        <h3>Simulateur réseau</h3>
+
+        <p>
+            <strong>Objectif :</strong>
+            apprendre à utiliser un simulateur réseau
+            et comprendre les bases d'un réseau informatique.
+        </p>
+
+        <p><strong>Étapes de réalisation :</strong></p>
+
+        <div class="etape">
+            <p>01. Découverte du simulateur réseau.</p>
+            <p>02. Identification des équipements réseau.</p>
+            <p>03. Découverte des adresses IP.</p>
+            <p>04. Étude des switches et des hubs.</p>
+            <p>05. Découverte du routage.</p>
+        </div>
+
+        <p>
+            <strong>Compétences acquises :</strong>
+            comprendre les bases des réseaux informatiques
+            et identifier les principaux équipements réseau.
+        </p>
+
+        <a href="TP_Réalisé/TP03_Simulateur_reseau.zip"
+           class="telechargement" download>
+            Télécharger les fichiers du TP 03
+        </a>
+
+        <object class="pdf"
+                data="TP_Réalisé/TP3a_Simulateur.pdf"
+                type="application/pdf">
+
+            <p>
+                <a href="TP_Réalisé/TP3a_Simulateur.pdf">
+                    Ouvrir le TP 3a
+                </a>
+            </p>
+
+        </object>
+
+        <object class="pdf"
+                data="TP_Réalisé/TP3b_Simulateur.pdf"
+                type="application/pdf">
+
+            <p>
+                <a href="TP_Réalisé/TP3b_Simulateur.pdf">
+                    Ouvrir le TP 3b
+                </a>
+            </p>
+
+        </object>
+
+        <object class="pdf"
+                data="TP_Réalisé/TP3c_Simulateur.pdf"
+                type="application/pdf">
+
+            <p>
+                <a href="TP_Réalisé/TP3c_Simulateur.pdf">
+                    Ouvrir le TP 3c
+                </a>
+            </p>
+
+        </object>
+
+    </div>
+
+    <p style="margin-top:20px;">
+        D'autres travaux pratiques pourront être ajoutés
+        au fur et à mesure de ma formation.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     5. PROJETS
+========================= -->
+
+<section id="projets" class="apparition">
+
+    <p class="titre">05 / Réalisations</p>
+
+    <h2>Mes projets informatiques</h2>
+
+    <div class="grille">
+
+        <div class="carte">
+
+            <h3>Projet 01 : Création de mon portfolio</h3>
+
+            <p>
+                <strong>Objectif :</strong>
+                créer un site internet personnel afin de présenter
+                mon parcours et mes compétences informatiques.
+            </p>
+
+            <p>
+                <strong>Ma contribution :</strong>
+            </p>
+
+            <p>
+                - Création de la structure avec HTML5.<br>
+                - Mise en forme avec CSS3.<br>
+                - Création de la navigation entre les sections.<br>
+                - Ajout d'animations avec CSS et JavaScript.<br>
+                - Adaptation du site aux téléphones et tablettes.
+            </p>
+
+            <p>
+                <strong>Technologies :</strong>
+                HTML5, CSS3 et JavaScript.
+            </p>
+
+        </div>
+
+
+        <div class="carte">
+
+            <h3>Projet 02 : Travaux pratiques informatiques</h3>
+
+            <p>
+                <strong>Objectif :</strong>
+                mettre en pratique les connaissances acquises
+                durant la formation BTS SIO.
+            </p>
+
+            <p>
+                <strong>Ma contribution :</strong>
+            </p>
+
+            <p>
+                - Création d'une machine virtuelle.<br>
+                - Configuration de Windows.<br>
+                - Découverte des équipements réseau.<br>
+                - Réalisation des exercices demandés.
+            </p>
+
+            <p>
+                <strong>Outils :</strong>
+                VirtualBox, Windows et simulateur réseau.
+            </p>
+
         </div>
 
     </div>
+
+    <p style="margin-top:20px;">
+        Cette rubrique sera enrichie avec les nouveaux projets
+        réalisés pendant mes deux années de BTS SIO.
+    </p>
+
 </section>
 
-<!-- CONTACT -->
 
-<section id="contact">
-    <p class="titre">05 / Contact</p>
+<!-- =========================
+     6. VEILLE TECHNOLOGIQUE
+========================= -->
+
+<section id="veille" class="apparition">
+
+    <p class="titre">06 / Actualités informatiques</p>
+
+    <h2>Ma veille technologique</h2>
+
+    <p>
+        La veille technologique consiste à suivre régulièrement
+        les nouveautés et les évolutions dans le domaine
+        de l'informatique.
+    </p>
+
+    <p>
+        Elle permet de découvrir de nouvelles technologies,
+        de comprendre leurs évolutions et de développer
+        ses connaissances.
+    </p>
+
+
+    <!-- VEILLE 1 -->
+
+    <div class="carte">
+
+        <h3>Thème 01 : La cybersécurité</h3>
+
+        <p class="veille-date">
+            Premier thème de veille technologique
+        </p>
+
+        <p>
+            La cybersécurité regroupe les méthodes et les
+            technologies utilisées pour protéger les systèmes
+            informatiques, les réseaux et les données contre
+            les menaces numériques.
+        </p>
+
+        <p>
+            Ce thème m'intéresse car la sécurité informatique
+            est devenue essentielle pour les entreprises
+            et les particuliers.
+        </p>
+
+        <p><strong>Points étudiés :</strong></p>
+
+        <p>
+            - Les menaces informatiques.<br>
+            - Les logiciels malveillants.<br>
+            - La protection des données.<br>
+            - Les mises à jour de sécurité.<br>
+            - Les bonnes pratiques de sécurité.
+        </p>
+
+        <p>
+            <strong>Analyse :</strong>
+            la cybersécurité est un domaine en constante
+            évolution. Il est important de suivre les nouvelles
+            menaces et les solutions permettant de mieux
+            protéger les systèmes informatiques.
+        </p>
+
+        <p>
+            <strong>Sources à consulter :</strong>
+        </p>
+
+        <p>
+            <a href="https://www.cert.ssi.gouv.fr/"
+               target="_blank" rel="noopener noreferrer">
+                CERT-FR - Actualités et alertes de sécurité
+            </a>
+        </p>
+
+        <p>
+            <a href="https://www.ssi.gouv.fr/"
+               target="_blank" rel="noopener noreferrer">
+                ANSSI - Agence nationale de la sécurité des systèmes d'information
+            </a>
+        </p>
+
+    </div>
+
+
+    <!-- VEILLE 2 -->
+
+    <div class="carte">
+
+        <h3>Thème 02 : L'intelligence artificielle</h3>
+
+        <p class="veille-date">
+            Deuxième thème de veille technologique
+        </p>
+
+        <p>
+            L'intelligence artificielle (IA) est une technologie
+            permettant à des systèmes informatiques de réaliser
+            certaines tâches qui nécessitent habituellement
+            des capacités humaines, comme l'analyse de données
+            ou la reconnaissance de contenus.
+        </p>
+
+        <p>
+            Ce thème m'intéresse car l'intelligence artificielle
+            prend une place de plus en plus importante dans
+            le secteur informatique.
+        </p>
+
+        <p><strong>Points étudiés :</strong></p>
+
+        <p>
+            - Le fonctionnement de l'intelligence artificielle.<br>
+            - Les outils utilisant l'IA.<br>
+            - L'automatisation de certaines tâches.<br>
+            - Les avantages et les limites de l'IA.<br>
+            - Son utilisation dans le développement informatique.
+        </p>
+
+        <p>
+            <strong>Analyse :</strong>
+            l'intelligence artificielle peut faciliter certaines
+            tâches et aider les professionnels de l'informatique.
+            Cependant, ses résultats doivent être vérifiés
+            et son utilisation doit rester responsable.
+        </p>
+
+        <p>
+            <strong>Sources à consulter :</strong>
+        </p>
+
+        <p>
+            <a href="https://www.cnil.fr/"
+               target="_blank" rel="noopener noreferrer">
+                CNIL - Actualités sur les données et l'IA
+            </a>
+        </p>
+
+        <p>
+            <a href="https://www.inria.fr/"
+               target="_blank" rel="noopener noreferrer">
+                INRIA - Recherche en informatique
+            </a>
+        </p>
+
+    </div>
+
+    <p style="margin-top:20px;">
+        Les thèmes présentés sont des propositions de départ.
+        Pour finaliser cette veille, il faudra ajouter des
+        articles datés, les résumer et expliquer leur intérêt.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     7. CONTACT
+========================= -->
+
+<section id="contact" class="apparition contact">
+
+    <p class="titre">07 / Contact</p>
+
     <h2>Me contacter</h2>
 
     <div class="carte">
-        <h3>Une question ?</h3>
-        <p>Email : hugo.radov@gmail.com</p>
-        <p>GitHub : Hugordvnv</p>
+
+        <h3>Vous souhaitez me contacter ?</h3>
+
+        <p>
+            Pour toute question ou proposition de stage,
+            vous pouvez me contacter par e-mail.
+        </p>
+
+        <p>
+            <strong>Email :</strong>
+            <a href="mailto:hugo.radov@gmail.com">
+                hugo.radov@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>GitHub :</strong>
+            <a href="https://github.com/Hugordvnv"
+               target="_blank" rel="noopener noreferrer">
+                Hugordvnv
+            </a>
+        </p>
+
+        <a href="mailto:hugo.radov@gmail.com"
+           class="bouton">
+            Envoyer un e-mail
+        </a>
+
     </div>
+
 </section>
 
 </main>
 
+
+<!-- =========================
+     FOOTER
+========================= -->
+
 <footer>
-    <p>© <span id="annee"></span> - Hugo Radovanovic</p>
-    <p>Mon portfolio étudiant</p>
+
+    <p>
+        © <span id="annee"></span> - Hugo Radovanovic
+    </p>
+
+    <p>
+        Portfolio étudiant - BTS SIO
+    </p>
+
+    <p>
+        Réalisé en HTML5, CSS3 et JavaScript
+    </p>
+
 </footer>
 
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
 <script>
+
     // Afficher automatiquement l'année actuelle
-    const annee = new Date().getFullYear();
 
-    document.querySelector("#annee").textContent = annee;
+    document.getElementById("annee").textContent =
+        new Date().getFullYear();
 
-    console.log("Bienvenue sur mon portfolio !");
+
+    // Menu responsive pour téléphone
+
+    const menuBtn = document.getElementById("menuBtn");
+    const menu = document.getElementById("menu");
+
+    menuBtn.addEventListener("click", function() {
+
+        const ouvert = menu.classList.toggle("active");
+
+        menuBtn.setAttribute("aria-expanded", ouvert);
+
+        menuBtn.textContent = ouvert ? "✕" : "☰";
+
+    });
+
+
+    // Fermer le menu après un clic sur un lien
+
+    document.querySelectorAll("#menu a").forEach(function(lien) {
+
+        lien.addEventListener("click", function() {
+
+            menu.classList.remove("active");
+
+            menuBtn.setAttribute("aria-expanded", "false");
+
+            menuBtn.textContent = "☰";
+
+        });
+
+    });
+
+
+    // Animation d'apparition des sections au défilement
+
+    const elements = document.querySelectorAll(".apparition");
+
+    const observateur = new IntersectionObserver(function(entrees) {
+
+        entrees.forEach(function(entree) {
+
+            if (entree.isIntersecting) {
+
+                entree.target.classList.add("visible");
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    elements.forEach(function(element) {
+
+        observateur.observe(element);
+
+    });
+
+
+    // Message dans la console
+
+    console.log("Bienvenue sur le portfolio de Hugo Radovanovic !");
+
 </script>
 
 </body>
